@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% for post in posts %}
+    <a href="{% url 'post_detail' pk=post.pk %}"><h1>{{ post.title }}</h1></a>
+    <p>{{ post.content|truncatewords:8 }}</p>
+    <hr>
+{% empty %}
+    <h2>Постов нет!</h2>
+{% endfor %}
+</body>
+</html>
